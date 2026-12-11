@@ -89,8 +89,8 @@ export function buildScene(THREE: ThreeModule, host: HTMLElement, { still, maxDp
 
   const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), new THREE.ShaderMaterial({ uniforms, vertexShader: PLANET_VERTEX, fragmentShader: PLANET_FRAGMENT }))
   const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(1.22, 64, 64),
-    new THREE.ShaderMaterial({ uniforms, vertexShader: PLANET_VERTEX, fragmentShader: ATMOSPHERE_FRAGMENT, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
+    new THREE.SphereGeometry(1.08, 64, 64),
+    new THREE.ShaderMaterial({ uniforms, vertexShader: PLANET_VERTEX, fragmentShader: ATMOSPHERE_FRAGMENT, side: THREE.FrontSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
   )
   world.add(planet, atmosphere)
 

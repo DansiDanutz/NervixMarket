@@ -32,8 +32,8 @@ float fbm(vec3 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { 
 
 void main() {
   vec3 p = vPos * 2.2 + vec3(0.0, uTime * 0.05, 0.0);
-  float bands = sin(vPos.y * 9.0 + fbm(p) * 4.0 + uTime * 0.15) * 0.5 + 0.5;
-  float land = smoothstep(0.35, 1.0, bands * 0.7 + fbm(p * 1.6) * 0.5);
+  float bands = sin(vPos.y * 5.5 + fbm(p) * 3.2 + uTime * 0.12) * 0.5 + 0.5;
+  float land = smoothstep(0.45, 0.95, bands * 0.6 + fbm(p * 2.4) * 0.55);
   vec3 base = mix(uDeep * 0.7, uLime * 0.85, land);
   vec3 light = normalize(vec3(-0.6, 0.55, 0.7));
   float diffuse = clamp(dot(vNormal, light), 0.0, 1.0);
@@ -51,7 +51,8 @@ uniform vec3 uGold;
 varying vec3 vNormal;
 varying vec3 vView;
 void main() {
-  float i = pow(clamp(0.66 - dot(vNormal, vView), 0.0, 1.0), 3.0);
-  gl_FragColor = vec4(mix(uLime, uGold, 0.25), 1.0) * i * 0.75;
+  // Front faces of a slightly larger shell: clear in the middle, a soft rim at the silhouette.
+  float rim = pow(1.0 - clamp(dot(vNormal, vView), 0.0, 1.0), 4.0);
+  gl_FragColor = vec4(mix(uLime, uGold, 0.25) * rim * 0.9, rim);
 }
 `
