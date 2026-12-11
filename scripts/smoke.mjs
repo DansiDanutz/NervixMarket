@@ -184,7 +184,9 @@ try {
     const badge = await fetch(`${base}/api/badge/${created.slug}`)
     const badgeSvg = await badge.text()
     assert(badge.status === 200 && (badgeSvg.includes('Genesis 200') || badgeSvg.includes('Listed')), `created listing badge failed: ${badge.status}`)
-    assert(created.genesis_number === 5, `expected genesis_number=5 got ${created.genesis_number}`)
+    // The first DB listing takes the Genesis number right after the founding projects: it equals the claimed count.
+    const { genesis } = await (await fetch(`${base}/api/listings`)).json()
+    assert(created.genesis_number === genesis?.claimed, `expected genesis_number=${genesis?.claimed} got ${created.genesis_number}`)
 
     const goVisit = await fetch(`${base}/go/${created.slug}?to=visit`, { redirect: 'manual' })
     assert(goVisit.status === 302 && goVisit.headers.get('location')?.replace(/\/$/, '') === 'https://ci-smoke.example.com', `/go visit redirect failed: ${goVisit.status} ${goVisit.headers.get('location')}`)

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { SiteFooter, SiteHeader } from './chrome'
+import { MotionLayer } from '@/components/motion-layer'
 import { Starfield } from '@/components/starfield'
 import { body, display, mono } from './fonts'
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <div id="content" tabIndex={-1}>{children}</div>
         <SiteFooter />
+        <MotionLayer />
       </body>
     </html>
   )

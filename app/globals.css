@@ -190,3 +190,37 @@ fieldset.paybox a { color: var(--accent-2) }
 .genesis-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(226,255,236,.12); overflow: hidden }
 .genesis-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px rgba(183,243,107,.5) }
 .genesis-sub { margin: 0; font-size: 14px; color: var(--muted) }
+
+/* ---------- 3D and motion (html.motion is set by MotionLayer only when motion is allowed) ---------- */
+.hero-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent) }
+.hero-scene[data-ready] { opacity: 1 }
+.hero-scene canvas { display: block; width: 100% !important; height: 100% !important }
+@media (max-width: 960px) { .hero-scene[data-ready] { opacity: .5 } }
+
+html.motion [data-tilt] { position: relative; transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d;
+  transition: transform .6s var(--ease), border-color .2s, box-shadow .3s }
+html.motion [data-tilt][data-tilting] { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.012);
+  transition: transform .12s linear, border-color .2s, box-shadow .3s; will-change: transform; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(183,243,107,.18) }
+html.motion [data-tilt]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(234,255,240,.14), transparent 45%) }
+html.motion [data-tilt][data-tilting]::after { opacity: 1 }
+
+html.motion [data-reveal] { transition: opacity .9s var(--ease), transform .9s var(--ease) }
+@media screen { html.motion [data-reveal]:not([data-in]) { opacity: 0; transform: perspective(1200px) translateY(36px) rotateX(6deg) } }
+html.motion [data-reveal][data-in] .grid > * { animation: card-rise .8s var(--ease) backwards }
+html.motion [data-reveal][data-in] .grid > :nth-child(2) { animation-delay: .07s }
+html.motion [data-reveal][data-in] .grid > :nth-child(3) { animation-delay: .14s }
+html.motion [data-reveal][data-in] .grid > :nth-child(4) { animation-delay: .21s }
+html.motion [data-reveal][data-in] .grid > :nth-child(n+5) { animation-delay: .28s }
+@keyframes card-rise { from { opacity: 0; transform: perspective(1000px) translateY(30px) rotateX(14deg) } }
+
+/* ---------- Launch film ---------- */
+.film { margin: 0; display: grid; gap: 12px }
+.film-frame { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(226,255,236,.14); background: #000;
+  box-shadow: var(--shadow-deep), 0 0 0 1px rgba(183,243,107,.08), 0 40px 120px -40px rgba(183,243,107,.25) }
+.film-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font: 500 13px var(--mono) }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000 }
+.film-sound { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 16px; border-radius: 999px;
+  border: 1px solid rgba(226,255,236,.22); background: rgba(255,255,255,.03); color: var(--fg); font: 700 14px var(--body); cursor: pointer }
+.film-sound:hover { border-color: rgba(183,243,107,.5); color: var(--accent) }
