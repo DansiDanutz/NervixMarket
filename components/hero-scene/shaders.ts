@@ -33,13 +33,14 @@ float fbm(vec3 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { 
 void main() {
   vec3 p = vPos * 2.2 + vec3(0.0, uTime * 0.05, 0.0);
   float bands = sin(vPos.y * 9.0 + fbm(p) * 4.0 + uTime * 0.15) * 0.5 + 0.5;
-  vec3 base = mix(uDeep, uLime, smoothstep(0.15, 0.95, bands * 0.75 + fbm(p * 1.6) * 0.45));
+  float land = smoothstep(0.35, 1.0, bands * 0.7 + fbm(p * 1.6) * 0.5);
+  vec3 base = mix(uDeep * 0.7, uLime * 0.85, land);
   vec3 light = normalize(vec3(-0.6, 0.55, 0.7));
   float diffuse = clamp(dot(vNormal, light), 0.0, 1.0);
   float terminator = smoothstep(0.0, 0.25, diffuse) - smoothstep(0.25, 0.6, diffuse);
-  vec3 color = base * (0.18 + diffuse * 1.05) + uGold * terminator * 0.35;
+  vec3 color = base * (0.06 + pow(diffuse, 1.4) * 1.1) + uGold * terminator * 0.28;
   float rim = pow(1.0 - max(dot(vNormal, vView), 0.0), 3.0);
-  color += mix(uLime, uGold, 0.35) * rim * 0.9;
+  color += mix(uLime, uGold, 0.35) * rim * 0.55;
   gl_FragColor = vec4(color, 1.0);
 }
 `
@@ -50,7 +51,7 @@ uniform vec3 uGold;
 varying vec3 vNormal;
 varying vec3 vView;
 void main() {
-  float i = pow(0.72 - dot(vNormal, vView), 3.0);
-  gl_FragColor = vec4(mix(uLime, uGold, 0.25), 1.0) * clamp(i, 0.0, 1.0) * 1.4;
+  float i = pow(clamp(0.66 - dot(vNormal, vView), 0.0, 1.0), 3.0);
+  gl_FragColor = vec4(mix(uLime, uGold, 0.25), 1.0) * i * 0.75;
 }
 `

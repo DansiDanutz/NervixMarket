@@ -112,7 +112,7 @@ export function buildScene(THREE: ThreeModule, host: HTMLElement, { still, maxDp
   let visible = true
   let frame = 0
   let running = false
-  const clock = new THREE.Clock()
+  const t0 = performance.now()
 
   function layout() {
     const { clientWidth: w, clientHeight: h } = host
@@ -120,10 +120,13 @@ export function buildScene(THREE: ThreeModule, host: HTMLElement, { still, maxDp
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
-    // Wide screens: planet sits right, behind the live readout. Narrow: centred, smaller, behind the copy.
+    // Wide screens: the planet rises past the top-right corner of the live readout, its orbit sweeping behind it.
+    // Narrow: up and to the right of the headline, dimmed by CSS.
+    const halfH = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
+    const halfW = halfH * camera.aspect
     const wide = w / h > 1.1
-    world.position.set(wide ? 1.55 : 0.4, wide ? 0.05 : 0.9, 0)
-    world.scale.setScalar(wide ? 1 : 0.8)
+    world.position.set(wide ? Math.min(halfW * 0.8, 4.6) : halfW * 0.55, wide ? halfH * 0.42 : halfH * 0.55, 0)
+    world.scale.setScalar(wide ? 1.3 : 0.9)
   }
 
   function draw(t: number) {
@@ -145,9 +148,9 @@ export function buildScene(THREE: ThreeModule, host: HTMLElement, { still, maxDp
 
   function loop() {
     frame = requestAnimationFrame(loop)
-    draw(clock.getElapsedTime())
+    draw((performance.now() - t0) / 1000)
   }
-  function start() { if (!running && !still && visible && !document.hidden) { running = true; clock.start(); loop() } }
+  function start() { if (!running && !still && visible && !document.hidden) { running = true; loop() } }
   function stop() { if (running) { running = false; cancelAnimationFrame(frame) } }
 
   const onPointer = (e: PointerEvent) => {
