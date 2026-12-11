@@ -18,7 +18,7 @@ export const FOUNDING: Listing[] = [
     ...base, id: 'founding-zmarty', slug: 'zmarty', name: 'Zmarty',
     tagline: 'An AI trading companion: a team of agents watching the markets.',
     description: 'Not just a chatbot: a team of specialised AI agents that analyse the markets around the clock and explain what they see, in a WhatsApp-style chat with voice. The more you talk to it, the better it knows your trading style.',
-    category: 'trading', offer: 'use', price: '', website: 'https://github.com/DansiDanutz',
+    category: 'trading', offer: 'use', price: '', website: 'https://zmarty.me',
   },
   {
     ...base, id: 'founding-nervix-world', slug: 'nervix-world', name: 'Nervix World',
