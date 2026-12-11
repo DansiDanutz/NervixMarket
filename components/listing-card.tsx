@@ -9,7 +9,7 @@ export function ListingCard({ l }: { l: PublicListing }) {
   const category = CATEGORIES.find((c) => c.id === l.category)?.label
   const host = hostOf(l.website)
   return (
-    <Link href={`/l/${l.slug}`} className={`card ${isFeatured(l) ? 'is-featured' : ''}`}>
+    <Link href={`/l/${l.slug}`} className={`card ${isFeatured(l) ? 'is-featured' : ''}`} data-tilt>
       <div className="head">
         <Avatar slug={l.slug} name={l.name} logo={l.logo || undefined} size={44} radius={11} />
         <div>

@@ -32,4 +32,10 @@ export const FOUNDING: Listing[] = [
     description: 'The hosted platform for OpenPoker, open-source poker, slots and club software. Play every format in Play Money with no real money, join organizer clubs, or run your own: organizers get tables, tournaments and isolated chip balances, and creators build Marketplace plugins and get paid directly through NervixPay. Open source under AGPL-3.0.',
     category: 'apps', offer: 'use', price: 'Free: Play Money', website: 'https://openplayers.live',
   },
+  {
+    ...base, id: 'founding-fake-real', slug: 'fake-real', name: 'Fake / Real',
+    tagline: 'Paste a link, get REAL or FAKE with the sources.',
+    description: 'A fact-check tool for public articles, posts and websites, powered by the JEV evidence engine. It reads the page, extracts the factual claims, searches outside sources and compares them. Every result explains why, and when there is not enough evidence it says so. Three free checks a day, no account needed, in English and Romanian.',
+    category: 'tools', offer: 'use', price: 'Free: 3 checks a day', website: 'https://fake-real.live',
+  },
 ]

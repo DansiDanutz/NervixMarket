@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { play } from '@/lib/sound'
 import { Avatar } from '@/components/avatar'
 import { slugify } from '@/lib/listing'
 import s from './home.module.css'
@@ -33,15 +34,17 @@ export function PrefillDemo() {
       if (!r.ok) throw new Error(j.error ?? 'We could not read that page.')
       setCard({ name: j.name || hostOf(link), tagline: j.tagline || 'Add a one-line description.', logo: j.logo || '', website: link })
       setState('filled'); setMessage('Filled in from your page. Nothing is published until you continue.')
+      play('success')
     } catch (err) {
       setState('error'); setMessage(`${(err as Error).message} You can still type the details yourself.`)
+      play('tap')
     }
   }
 
   const next = url.trim() ? `/list?website=${encodeURIComponent(url.trim())}` : '/list'
   return (
     <div className={s.demo}>
-      <form onSubmit={preview} className={s.paste}>
+      <form onSubmit={preview} className={s.paste} data-sound="manual">
         <label htmlFor="paste-url">Your project’s link</label>
         <div className={s.row}>
           <input id="paste-url" type="url" inputMode="url" placeholder="https://your-project.com" value={url}
@@ -49,7 +52,7 @@ export function PrefillDemo() {
           <button type="submit" disabled={state === 'loading'}>{state === 'loading' ? 'Reading…' : 'Preview'}</button>
         </div>
       </form>
-      <article className={s.preview} aria-live="polite" aria-busy={state === 'loading'}>
+      <article className={s.preview} data-tilt aria-live="polite" aria-busy={state === 'loading'}>
         <div className={s.previewHead}>
           <Avatar slug={slugify(card.name)} name={card.name} logo={card.logo || undefined} size={56} radius={14} />
           <div><h2>{card.name}</h2><p>{card.tagline}</p></div>

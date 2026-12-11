@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SoundToggle } from '@/components/sound-toggle'
 import { Logo } from './logo'
 import s from './chrome.module.css'
 
@@ -17,6 +18,7 @@ export function SiteHeader() {
           {LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           <Link href="/list" className={s.cta}>List free</Link>
         </nav>
+        <SoundToggle className={s.sound} />
         <details className={s.menu}>
           <summary>Menu</summary>
           {/* Plain links: a full navigation closes the menu, with or without JavaScript. */}

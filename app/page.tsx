@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
 import { Avatar } from '@/components/avatar'
+import { Film } from '@/components/film'
 import { GenesisBar } from '@/components/genesis-bar'
+import { HeroScene } from '@/components/hero-scene'
 import { ListingCard } from '@/components/listing-card'
 import { CATEGORIES, FEATURE_USD, type PublicListing } from '@/lib/listing'
 import { ANY_OFFER, MODE_COOKIE, homeCopy, modeHref, resolveMode, resolveOffer, type Mode } from '@/lib/mode'
@@ -49,6 +51,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
   return (
     <main>
       {p.for && <RememberMode mode={mode} />}
+      <div className={s.heroStage}>
+      <HeroScene />
       <section className={`wrap ${s.hero}`} aria-labelledby="hero-title">
         <div className={s.lead}>
           <p className="eyebrow">The AI Business Network from DansLab</p>
@@ -76,11 +80,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
         </div>
       </section>
 
-      <div className="wrap genesis-wrap">
+      </div>
+
+      <div className="wrap genesis-wrap" data-reveal>
         <GenesisBar genesis={genesis} showCta />
       </div>
 
       <Directory view={view} offer={offer} result={r} />
+      <FilmSection />
       <Trust genesis={genesis} />
       <HowItWorks genesis={genesis} />
       <FinalCta mode={mode} genesis={genesis} />
@@ -104,7 +111,7 @@ function SearchForm({ view, big = false }: { view: View; big?: boolean }) {
 /** Product proof for visitors: the directory itself, a few entries, real data only. */
 function Readout({ total, items, filtered, mode }: { total: number; items: PublicListing[]; filtered: boolean; mode: Mode }) {
   return (
-    <figure className={s.readout}>
+    <figure className={s.readout} data-tilt>
       <figcaption>
         <span className={s.live}>{filtered ? 'Filtered' : 'Live'}</span> {total} {total === 1 ? 'project' : 'projects'}{filtered ? ' matching' : ' in the space'}
       </figcaption>
@@ -140,7 +147,7 @@ function Directory({ view, offer, result: r }: { view: View; offer?: string; res
   const hasFilters = Boolean(view.q || view.category || offer)
   const resetHref = `/?for=${view.mode}&offer=${ANY_OFFER}#directory`
   return (
-    <section className={`wrap ${s.dir}`} id="directory" aria-labelledby="dir-title">
+    <section className={`wrap ${s.dir}`} id="directory" aria-labelledby="dir-title" data-reveal>
       <div className={s.dirHead}>
         <h2 id="dir-title">Explore the space</h2>
         <span className={s.count}>{r.total} {r.total === 1 ? 'project' : 'projects'}</span>
@@ -180,9 +187,23 @@ function Directory({ view, offer, result: r }: { view: View; offer?: string; res
   )
 }
 
+function FilmSection() {
+  return (
+    <section className={`wrap ${s.film}`} aria-labelledby="film-title" data-reveal>
+      <div className={s.filmCopy}>
+        <p className="eyebrow">25 seconds</p>
+        <h2 id="film-title">From a link to a listing that gets paid.</h2>
+        <p>Paste your project’s link, watch the listing assemble, and see a payment land wallet to wallet through NervixPay.</p>
+        <Link href="/list" className="btn">List your project</Link>
+      </div>
+      <Film />
+    </section>
+  )
+}
+
 function Trust({ genesis }: { genesis: GenesisStatus }) {
   return (
-    <section className={`wrap ${s.trust}`} aria-labelledby="trust-title">
+    <section className={`wrap ${s.trust}`} aria-labelledby="trust-title" data-reveal>
       <h2 id="trust-title" className="sr">What it costs</h2>
       <ul>
         <li>
@@ -202,18 +223,18 @@ function Trust({ genesis }: { genesis: GenesisStatus }) {
 
 function HowItWorks({ genesis }: { genesis: GenesisStatus }) {
   return (
-    <section className={`wrap ${s.how}`} aria-labelledby="how-title">
+    <section className={`wrap ${s.how}`} aria-labelledby="how-title" data-reveal>
       <h2 id="how-title">How it works</h2>
       <ol>
-        <li>
+        <li data-tilt>
           <b>Paste your link</b>
           <span>
             We read the name, description and logo from your page in about 30 seconds
             {genesis.free_open ? ` — free for the first ${genesis.cap} projects.` : `.`}
           </span>
         </li>
-        <li><b>Add NervixPay, if you sell</b><span>Your listing gets a Buy or Subscribe button. Buyers pay your wallet directly.</span></li>
-        <li><b>Feature it, if you like</b><span>Show your listing first in the directory and your category.</span>
+        <li data-tilt><b>Add NervixPay, if you sell</b><span>Your listing gets a Buy or Subscribe button. Buyers pay your wallet directly.</span></li>
+        <li data-tilt><b>Feature it, if you like</b><span>Show your listing first in the directory and your category.</span>
           <Link className="btn" href="/feature"><span>{`Feature your project for 30 days — $${FEATURE_USD} USD`}</span></Link></li>
       </ol>
     </section>
@@ -222,7 +243,7 @@ function HowItWorks({ genesis }: { genesis: GenesisStatus }) {
 
 function FinalCta({ mode, genesis }: { mode: Mode; genesis: GenesisStatus }) {
   return (
-    <section className={`wrap ${s.final}`} aria-labelledby="final-title">
+    <section className={`wrap ${s.final}`} aria-labelledby="final-title" data-reveal>
       <h2 id="final-title">{mode === 'build' ? 'Your listing is 30 seconds away.' : 'Built something with AI?'}</h2>
       <p>
         {genesis.free_open

@@ -1,4 +1,15 @@
 /* Home: the product is the hero, dressed in the NervixPay design system. */
+.heroStage { position: relative; isolation: isolate }
+.heroStage > section { position: relative; z-index: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  .lead > * { animation: hero-in 1s var(--ease) backwards }
+  .lead > :nth-child(2) { animation-delay: .08s }
+  .lead > :nth-child(3) { animation-delay: .16s }
+  .lead > :nth-child(4) { animation-delay: .24s }
+  .lead > :nth-child(n+5) { animation-delay: .32s }
+  .proof { animation: hero-in 1.2s .2s var(--ease) backwards }
+}
+@keyframes hero-in { from { opacity: 0; transform: translateY(22px); filter: blur(6px) } }
 .hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; padding-block: 56px 48px }
 .hero > * { min-width: 0 }
 .lead h1 { font: 800 clamp(34px, 5.6vw, 64px)/1.02 var(--display); letter-spacing: -.035em; margin: 22px 0 16px; max-width: 15ch; text-wrap: balance; overflow-wrap: break-word }
@@ -23,7 +34,8 @@
   background:
     radial-gradient(1px 1px at 14% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 12%, #eafff0 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 88% 64%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 36% 86%, #eafff0 50%, transparent 51%),
-    radial-gradient(420px 220px at 100% 0%, rgba(183,243,107,.16), transparent 70%), radial-gradient(360px 200px at 0% 100%, rgba(245,196,81,.08), transparent 70%), var(--glass), var(--panel) }
+    radial-gradient(420px 220px at 100% 0%, rgba(183,243,107,.16), transparent 70%), radial-gradient(360px 200px at 0% 100%, rgba(245,196,81,.08), transparent 70%), rgba(14,19,16,.62);
+  backdrop-filter: blur(10px) saturate(130%); -webkit-backdrop-filter: blur(10px) saturate(130%) }
 .readout figcaption { font: 600 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px }
 .live { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; color: var(--ok) }
 .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor }
@@ -93,3 +105,9 @@
   .proof:has(.readout) { display: none }
   .find button { padding: 0 16px }
 }
+
+.film { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; padding-block: 48px 64px }
+.film > * { min-width: 0 }
+.filmCopy h2 { font: 800 clamp(28px, 3.8vw, 40px)/1.1 var(--display); letter-spacing: -.02em; margin: 12px 0 14px }
+.filmCopy p:not([class]) { color: var(--muted); font-size: 18px; margin: 0 0 24px }
+@media (max-width: 960px) { .film { grid-template-columns: 1fr; gap: 24px } }

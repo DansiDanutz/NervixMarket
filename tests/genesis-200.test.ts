@@ -4,12 +4,17 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderBadgeSvg } from '@/lib/badge'
+import { FOUNDING } from '@/lib/founding'
 import { isGenesis } from '@/lib/listing'
 import { handleMcpMessage } from '@/lib/mcp'
 import { FileStore, genesisStatus, setStore } from '@/lib/store'
 import { GET as listGet, POST as listPost } from '@/app/api/listings/route'
 import { PATCH as patchListing } from '@/app/api/listings/[id]/route'
 import { POST as webhookPost } from '@/app/api/webhooks/nervixpay/route'
+
+/** Founding projects hold the first Genesis spots; the test's free DB slot is the one after them. */
+const F = FOUNDING.length
+const FIRST_DB = F + 1
 
 const signWebhook = (secret: string, body: string) => {
   const t = Math.floor(Date.now() / 1000)
@@ -41,7 +46,7 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
     fsStore = new FileStore(path.join(tmpDir, 'listings.json'))
     setStore(fsStore)
     process.env.SITE_URL = 'https://nervix.space'
-    process.env.FREE_LISTING_CAP = '5' // 4 Founding projects + 1 free Genesis DB slot
+    process.env.FREE_LISTING_CAP = String(FIRST_DB) // Founding projects + 1 free Genesis DB slot
     process.env.LISTING_USD = '19'
     process.env.NERVIXPAY_LINK_ID = 'link-featured-10'
     process.env.NERVIXPAY_LISTING_LINK_ID = 'link-listing-19'
@@ -61,14 +66,14 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
     Object.assign(process.env, envBackup)
   })
 
-  it('awards free Genesis #5 slot under cap, then switches #6 to pending $19 NervixPay checkout', async () => {
+  it('awards the first free DB Genesis slot under cap, then switches the next to pending $19 NervixPay checkout', async () => {
     const mailSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"id":"m1"}', { status: 200 }))
 
-    // Before DB submission: 4 Founding claimed, 1 free Genesis slot remaining
+    // Before DB submission: every Founding spot claimed, 1 free Genesis slot remaining
     const before = await genesisStatus()
-    expect(before).toEqual({ cap: 5, claimed: 4, remaining: 1, free_open: true, listing_usd: 19 })
+    expect(before).toEqual({ cap: FIRST_DB, claimed: F, remaining: 1, free_open: true, listing_usd: 19 })
 
-    // Slot #5 -> active immediately, genesis_number = 5
+    // First DB slot -> active immediately, genesis_number = FIRST_DB
     const r5 = await listPost(new Request('https://nervix.space/api/listings', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-real-ip': '1.1.1.1' },
@@ -77,19 +82,19 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
     const j5 = await r5.json()
     expect(r5.status).toBe(201)
     expect(j5.status).toBe('active')
-    expect(j5.genesis_number).toBe(5)
+    expect(j5.genesis_number).toBe(FIRST_DB)
     expect(j5.pay_to_publish).toBeUndefined()
 
     // SVG badge shows "Genesis 200" for unverified, non-featured Genesis listing
-    const svg = renderBadgeSvg({ name: 'GenesisFive', genesis_number: 5, featured_until: null, verified_at: null })
+    const svg = renderBadgeSvg({ name: 'GenesisFive', genesis_number: FIRST_DB, featured_until: null, verified_at: null })
     expect(svg).toContain('Genesis 200')
-    expect(isGenesis({ genesis_number: 5 })).toBe(true)
+    expect(isGenesis({ genesis_number: FIRST_DB })).toBe(true)
 
     // GET /api/listings reports 0 remaining spots
     const dirAfter5 = await (await listGet(new Request('https://nervix.space/api/listings'))).json()
-    expect(dirAfter5.genesis).toEqual({ cap: 5, claimed: 5, remaining: 0, free_open: false, listing_usd: 19 })
+    expect(dirAfter5.genesis).toEqual({ cap: FIRST_DB, claimed: FIRST_DB, remaining: 0, free_open: false, listing_usd: 19 })
 
-    // Slot #6 (cap full) -> pending payment, no genesis_number, includes checkout_url
+    // Next slot (cap full) -> pending payment, no genesis_number, includes checkout_url
     const r6 = await listPost(new Request('https://nervix.space/api/listings', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-real-ip': '1.1.1.2' },
@@ -124,7 +129,7 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
 
   it('activates pending listing on valid signed $19 NervixPay webhook (rejects underpay & ignores duplicates)', async () => {
     const mailSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"id":"m2"}', { status: 200 }))
-    process.env.FREE_LISTING_CAP = '4' // All 4 founding spots fill the cap -> next listing is pending
+    process.env.FREE_LISTING_CAP = String(F) // Founding spots fill the cap -> next listing is pending
 
     const created = await (await listPost(new Request('https://nervix.space/api/listings', {
       method: 'POST',
@@ -194,14 +199,14 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
 
   it('exposes Genesis 200 status and pending checkout metadata over MCP', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"id":"m3"}', { status: 200 }))
-    process.env.FREE_LISTING_CAP = '4'
+    process.env.FREE_LISTING_CAP = String(F)
 
     const cats = await handleMcpMessage(
       { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_categories', arguments: {} } },
       new Request('https://nervix.space/api/mcp', { method: 'POST' }),
     )
     const catsContent = (cats?.result as { structuredContent?: { genesis?: { free_open: boolean; cap: number } } })?.structuredContent
-    expect(catsContent?.genesis).toMatchObject({ cap: 4, free_open: false })
+    expect(catsContent?.genesis).toMatchObject({ cap: F, free_open: false })
 
     const sub = await handleMcpMessage(
       { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'submit_listing', arguments: sampleBody('AgentPaid') } },
