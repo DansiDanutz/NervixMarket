@@ -5,7 +5,7 @@
 .head h1 { font: 700 clamp(30px, 5vw, 44px)/1.08 var(--display); letter-spacing: -.025em; margin: 0 }
 .tagline { margin: 4px 0 0; font-size: 18px; color: var(--muted) }
 .body { display: grid; grid-template-columns: 1fr 300px; gap: 32px; margin-top: 24px; align-items: start }
-.desc { white-space: pre-wrap; margin: 0; font-size: 17px; color: #dfe2f0 }
+.desc { white-space: pre-wrap; margin: 0; font-size: 17px; color: #dfe8e1 }
 .actions { display: grid; gap: 10px; padding: 20px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel) }
 .paynote { margin: 4px 0 0; font-size: 14px; color: var(--muted) }
 .listYours { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target); color: var(--accent-2) }

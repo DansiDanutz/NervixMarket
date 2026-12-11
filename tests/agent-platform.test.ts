@@ -197,7 +197,7 @@ describe('Embeddable SVG badge, RSS feed, and llms.txt', () => {
     const feedRes = await feedGET()
     expect(feedRes.status).toBe(200)
     expect(feedRes.headers.get('content-type')).toContain('application/rss+xml')
-    expect(await feedRes.text()).toContain('Fake / Real')
+    expect(await feedRes.text()).toContain('OpenPlayers')
 
     const llmsRes = await llmsGET()
     expect(llmsRes.status).toBe(200)

@@ -4,5 +4,5 @@
 .stepper li[data-state=now] { color: var(--fg); border-color: var(--accent) }
 .stepper li[data-state=now] > span[aria-hidden] { background: var(--accent); color: var(--accent-ink) }
 .stepper li[data-state=done] { color: var(--fg) }
-.stepper li[data-state=done] > span[aria-hidden] { background: rgba(45,226,196,.16); color: var(--ok) }
+.stepper li[data-state=done] > span[aria-hidden] { background: rgba(110,231,160,.16); color: var(--ok) }
 .welcomeActions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px }

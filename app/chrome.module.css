@@ -1,15 +1,16 @@
-/* Site header and footer. Solid surfaces (no backdrop-filter), not sticky, nothing animated. */
-.skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 16px; border-radius: 10px; background: #fff; color: #000; font-weight: 600; text-decoration: none }
+/* Site header and footer in NervixPay's chrome: a sticky glass bar, gradient wordmark, lime call to action. */
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 16px; border-radius: 10px; background: var(--accent-2); color: var(--bg); font-weight: 600; text-decoration: none }
 .skip:focus { top: 12px }
 
-.top { border-bottom: 1px solid var(--line); background: rgba(4,5,13,.92) }
-.bar { display: flex; align-items: center; gap: 16px; min-height: 64px }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: var(--target); text-decoration: none; font: 700 19px var(--display); letter-spacing: -.01em }
-.brand span { font-weight: 500; color: var(--muted) }
+.top { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(226,255,236,.08); background: rgba(6,8,7,.78); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%) }
+.bar { display: flex; align-items: center; gap: 16px; min-height: 68px }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: var(--target); text-decoration: none; font: 800 19px var(--display); letter-spacing: -.02em }
+.brand span { font-weight: 800; background: linear-gradient(90deg, #a3e635, #fcbc1a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
 .nav { margin-left: auto; display: flex; gap: 4px; align-items: center }
-.nav a { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 12px; border-radius: 10px; text-decoration: none; color: var(--muted) }
-.nav a:hover, .nav a[aria-current] { color: var(--fg) }
-.nav a.cta { margin-left: 6px; padding: 0 16px; color: var(--accent-ink); font-weight: 600; background: linear-gradient(135deg, #c4b5fd, var(--accent)) }
+.nav a { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 14px; border-radius: 10px; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 600; transition: color .15s, background .15s }
+.nav a:hover, .nav a[aria-current] { color: var(--fg); background: rgba(255,255,255,.04) }
+.nav a.cta { margin-left: 6px; padding: 0 18px; color: var(--accent-ink); font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent-strong)); box-shadow: var(--shadow-lime) }
+.nav a.cta:hover { color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--accent-strong)); filter: brightness(1.06) }
 
 /* Under 720px the links fold into a <details> menu: works without JavaScript. */
 .menu { display: none; margin-left: auto; position: relative }
@@ -22,7 +23,7 @@
 .menu nav a:hover { background: rgba(255,255,255,.05) }
 @media (max-width: 720px) { .nav { display: none } .menu { display: block } }
 
-.bot { margin-top: 40px; border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--muted); font-size: 15px }
+.bot { margin-top: 56px; border-top: 1px solid var(--line); padding: 36px 0 48px; background: rgba(6,8,7,.5); color: var(--muted); font-size: 15px }
 .cols { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between }
 .cols p { margin: 6px 0 0; max-width: 46ch }
 .cols b { color: var(--fg); font-family: var(--display) }

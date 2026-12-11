@@ -62,7 +62,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'The listing slug (e.g. "nervixpay", "fake-real").' },
+        slug: { type: 'string', description: 'The listing slug (e.g. "nervixpay", "openplayers").' },
       },
       required: ['slug'],
       additionalProperties: false,

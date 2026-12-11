@@ -30,14 +30,14 @@ export function renderBadgeSvg(
   now = Date.now(),
 ): string {
   const status = listing.founding
-    ? { label: 'Founding', accent: '#22d3ee', bg: '#0c2430' }
+    ? { label: 'Founding', accent: '#f5c451', bg: '#2a2210' }
     : isFeatured(listing, now)
-      ? { label: 'Featured', accent: '#c4b5fd', bg: '#1e163b' }
+      ? { label: 'Featured', accent: '#d4fa9c', bg: '#1a2410' }
       : isVerified(listing)
-        ? { label: 'Verified', accent: '#2de2c4', bg: '#0b2b27' }
+        ? { label: 'Verified', accent: '#6ee7a0', bg: '#0f2a1c' }
         : isGenesis(listing)
-          ? { label: 'Genesis 200', accent: '#ffb547', bg: '#261c0b' }
-          : { label: 'Listed', accent: '#2de2c4', bg: '#0d2626' }
+          ? { label: 'Genesis 200', accent: '#ff9f4a', bg: '#261c0b' }
+          : { label: 'Listed', accent: '#6ee7a0', bg: '#0f2a1c' }
 
   const leftText = 'Nervix Space'
   const rightText = status.label
@@ -51,24 +51,24 @@ export function renderBadgeSvg(
     `  <title>${escapeXml(aria)}</title>`,
     '  <defs>',
     '    <linearGradient id="ns-p" x1="0" y1="0" x2="1" y2="1">',
-    '      <stop offset="0%" stop-color="#a78bfa"/>',
-    '      <stop offset="100%" stop-color="#22d3ee"/>',
+    '      <stop offset="0%" stop-color="#b7f36b"/>',
+    '      <stop offset="100%" stop-color="#f5c451"/>',
     '    </linearGradient>',
     `    <clipPath id="ns-r"><rect width="${totalW}" height="28" rx="7" fill="#fff"/></clipPath>`,
     '  </defs>',
     '  <g clip-path="url(#ns-r)">',
-    `    <rect width="${leftW}" height="28" fill="#0b0d1c"/>`,
+    `    <rect width="${leftW}" height="28" fill="#121815"/>`,
     `    <rect x="${leftW}" width="${Math.round(rightW)}" height="28" fill="${status.bg}"/>`,
-    `    <rect x="${leftW}" width="1" height="28" fill="rgba(190,200,255,0.2)"/>`,
+    `    <rect x="${leftW}" width="1" height="28" fill="rgba(226,255,236,0.2)"/>`,
     '  </g>',
-    `  <rect x="0.5" y="0.5" width="${totalW - 1}" height="27" rx="6.5" fill="none" stroke="rgba(190,200,255,0.26)"/>`,
+    `  <rect x="0.5" y="0.5" width="${totalW - 1}" height="27" rx="6.5" fill="none" stroke="rgba(226,255,236,0.26)"/>`,
     '  <g transform="translate(8,4) scale(0.625)">',
     '    <circle cx="16" cy="16" r="8.5" fill="url(#ns-p)"/>',
-    '    <ellipse cx="16" cy="16" rx="14.5" ry="5.2" fill="none" stroke="#e8e6ff" stroke-width="1.8" transform="rotate(-24 16 16)"/>',
-    '    <circle cx="28.4" cy="10.6" r="2.2" fill="#e8e6ff"/>',
+    '    <ellipse cx="16" cy="16" rx="14.5" ry="5.2" fill="none" stroke="#eafff0" stroke-width="1.8" transform="rotate(-24 16 16)"/>',
+    '    <circle cx="28.4" cy="10.6" r="2.2" fill="#eafff0"/>',
     '  </g>',
     '  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Inter,system-ui,sans-serif" font-size="12" font-weight="600">',
-    `    <text x="33" y="18" fill="#eef0fb">${escapeXml(leftText)}</text>`,
+    `    <text x="33" y="18" fill="#f3f7f1">${escapeXml(leftText)}</text>`,
     `    <text x="${Math.round(leftW + rightW / 2)}" y="18" fill="${status.accent}" text-anchor="middle">${escapeXml(rightText)}</text>`,
     '  </g>',
     '</svg>',

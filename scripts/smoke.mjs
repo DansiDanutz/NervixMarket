@@ -86,7 +86,7 @@ try {
     assert(Boolean(r.headers.get('content-security-policy')), 'missing CSP')
   })
 
-  for (const p of ['/', '/?for=build', '/list', '/sell', '/agents', '/l/fake-real', '/robots.txt', '/sitemap.xml', '/llms.txt', '/feed.xml', '/opengraph-image']) {
+  for (const p of ['/', '/?for=build', '/list', '/sell', '/agents', '/l/nervixpay', '/robots.txt', '/sitemap.xml', '/llms.txt', '/feed.xml', '/opengraph-image']) {
     await step(`GET ${p} returns 200`, async () => {
       const r = await fetch(`${base}${p}`)
       assert(r.status === 200, `${p} returned ${r.status}`)
