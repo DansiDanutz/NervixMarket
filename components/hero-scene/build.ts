@@ -125,7 +125,7 @@ export function buildScene(THREE: ThreeModule, host: HTMLElement, { still, maxDp
     const halfH = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
     const halfW = halfH * camera.aspect
     const wide = w / h > 1.1
-    world.position.set(wide ? Math.min(halfW * 0.66, 3.9) : halfW * 0.5, wide ? halfH * 0.48 : halfH * 0.55, 0)
+    world.position.set(wide ? Math.min(halfW * 0.66, 3.9) : halfW * 0.5, wide ? halfH * 0.34 : halfH * 0.55, 0)
     world.scale.setScalar(wide ? 1.02 : 0.85)
   }
 

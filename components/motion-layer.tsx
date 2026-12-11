@@ -13,14 +13,17 @@ const REVEAL_MARGIN = '0px 0px -8% 0px'
 /** Pointer-driven 3D tilt: writes CSS variables, the stylesheet does the transform and glare. */
 function bindTilt(): () => void {
   let active: HTMLElement | null = null
+  // The untransformed box of the active card, measured once on entry: the tilt itself must not move the target.
+  let box: DOMRect | null = null
   const reset = (el: HTMLElement) => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.removeAttribute('data-tilting') }
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return
     const el = (e.target as Element | null)?.closest<HTMLElement>(TILT_SELECTOR) ?? null
     if (active && active !== el) reset(active)
+    if (el !== active) box = el ? el.getBoundingClientRect() : null
     active = el
-    if (!el) return
-    const r = el.getBoundingClientRect()
+    if (!el || !box) return
+    const r = box
     const px = (e.clientX - r.left) / r.width
     const py = (e.clientY - r.top) / r.height
     el.style.setProperty('--rx', `${((0.5 - py) * MAX_TILT_DEG).toFixed(2)}deg`)
@@ -29,12 +32,15 @@ function bindTilt(): () => void {
     el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`)
     el.setAttribute('data-tilting', '')
   }
-  const onLeave = () => { if (active) reset(active); active = null }
+  const onLeave = () => { if (active) reset(active); active = null; box = null }
+  const onScroll = () => { box = active ? null : box; if (active) { reset(active); active = null } }
   document.addEventListener('pointermove', onMove, { passive: true })
   document.documentElement.addEventListener('pointerleave', onLeave)
+  window.addEventListener('scroll', onScroll, { passive: true })
   return () => {
     document.removeEventListener('pointermove', onMove)
     document.documentElement.removeEventListener('pointerleave', onLeave)
+    window.removeEventListener('scroll', onScroll)
   }
 }
 
@@ -52,7 +58,7 @@ function bindReveal(): () => void {
   document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.setAttribute('data-in', '') })
   observe()
   // Client navigations (filters, paging) swap content in: watch for new reveal targets.
-  const mo = new MutationObserver(observe)
+  const mo = new MutationObserver((records) => { if (records.some((m) => m.addedNodes.length > 0)) observe() })
   mo.observe(document.body, { childList: true, subtree: true })
   return () => { io.disconnect(); mo.disconnect() }
 }
@@ -67,7 +73,7 @@ function bindSounds(): () => void {
   }
   const onClick = (e: MouseEvent) => {
     const el = (e.target as Element | null)?.closest('a, button, summary')
-    if (!el || el.closest('[aria-pressed]')) return
+    if (!el || el.closest('[aria-pressed], [data-sound="none"]')) return
     if (el.matches(SELECT_SELECTOR) || el.closest('[aria-label="What brings you here"]')) play('select')
     else if (el.matches('summary')) play('open')
     else play('tap')

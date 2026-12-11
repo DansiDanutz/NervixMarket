@@ -42,6 +42,7 @@ void main() {
   float rim = pow(1.0 - max(dot(vNormal, vView), 0.0), 3.0);
   color += mix(uLime, uGold, 0.35) * rim * 0.55;
   gl_FragColor = vec4(color, 1.0);
+  #include <colorspace_fragment>
 }
 `
 
@@ -54,5 +55,6 @@ void main() {
   // Front faces of a slightly larger shell: clear in the middle, a soft rim at the silhouette.
   float rim = pow(1.0 - clamp(dot(vNormal, vView), 0.0, 1.0), 4.0);
   gl_FragColor = vec4(mix(uLime, uGold, 0.25) * rim * 0.9, rim);
+  #include <colorspace_fragment>
 }
 `

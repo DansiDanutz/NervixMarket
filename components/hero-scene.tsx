@@ -8,8 +8,10 @@ const MAX_DPR = 1.75
 
 function webglAvailable(): boolean {
   try {
-    const c = document.createElement('canvas')
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'))
+    // three r163+ needs WebGL2. Release the probe context at once so it never counts against the browser's limit.
+    const gl = document.createElement('canvas').getContext('webgl2')
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    return Boolean(gl)
   } catch {
     return false
   }

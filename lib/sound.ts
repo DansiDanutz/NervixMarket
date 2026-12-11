@@ -28,7 +28,7 @@ let enabledThisVisit: boolean | null = null
 const isOn = () => enabledThisVisit ?? soundEnabled()
 
 function ensureContext(): AudioContext | null {
-  if (ctx) { if (ctx.state === 'suspended') void ctx.resume(); return ctx }
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume().catch(() => { /* resumes on the next user gesture */ }); return ctx }
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
   if (!Ctor) return null
   ctx = new Ctor()
@@ -76,7 +76,9 @@ function air(c: AudioContext, out: AudioNode, start: number, dur: number, peak: 
 export function play(cue: Cue): void {
   if (!isOn()) return
   const c = ensureContext()
-  if (!c || !master) return
+  // A context created outside a user gesture starts suspended with a frozen clock: queued cues would all fire
+  // at once on the first click. Skip until it is running.
+  if (!c || !master || c.state !== 'running') return
   const now = c.currentTime
   if (cue === 'hover') {
     const t = performance.now()
