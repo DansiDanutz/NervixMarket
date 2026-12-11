@@ -10,7 +10,7 @@
 .steps b { font: 700 18px var(--display) }
 .steps span { color: var(--muted) }
 
-.calc { padding: 22px; border-radius: 20px; border: 1px solid rgba(167,139,250,.45); background: linear-gradient(180deg, var(--panel-2), var(--panel)) }
+.calc { padding: 22px; border-radius: 20px; border: 1px solid rgba(183,243,107,.45); background: linear-gradient(180deg, var(--panel-2), var(--panel)) }
 .calc h2 { font: 700 22px var(--display); margin: 0 0 14px }
 .calc label { display: block; font-weight: 600; margin-bottom: 8px }
 .calcRow { display: flex; align-items: center; gap: 8px }

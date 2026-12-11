@@ -1,11 +1,11 @@
 /** The Nervix Space mark: a planet with its orbit and a moon. */
-export function Logo({ size = 28, ring = '#e8e6ff' }: { size?: number; ring?: string }) {
+export function Logo({ size = 28, ring = '#eafff0' }: { size?: number; ring?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
       <defs>
         <linearGradient id="ns-p" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#a78bfa" />
-          <stop offset="1" stopColor="#22d3ee" />
+          <stop offset="0" stopColor="#b7f36b" />
+          <stop offset="1" stopColor="#f5c451" />
         </linearGradient>
       </defs>
       <circle cx="16" cy="16" r="8.5" fill="url(#ns-p)" />

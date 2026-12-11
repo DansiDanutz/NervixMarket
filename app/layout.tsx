@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { SiteFooter, SiteHeader } from './chrome'
-import { body, display } from './fonts'
+import { Starfield } from '@/components/starfield'
+import { body, display, mono } from './fonts'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'https://nervix.space'),
@@ -12,12 +13,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
-export const viewport: Viewport = { themeColor: '#04050d', colorScheme: 'dark' }
+export const viewport: Viewport = { themeColor: '#0b0f0d', colorScheme: 'dark' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
+        <Starfield />
         <SiteHeader />
         <div id="content" tabIndex={-1}>{children}</div>
         <SiteFooter />

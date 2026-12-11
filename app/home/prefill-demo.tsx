@@ -9,7 +9,7 @@ type Card = { name: string; tagline: string; logo: string; website: string }
 type State = 'example' | 'loading' | 'filled' | 'error'
 
 const EXAMPLE: Card = {
-  name: 'Fake / Real', tagline: 'Paste a link, get REAL or FAKE with the sources.', logo: '', website: 'https://fake-real.live',
+  name: 'OpenPlayers', tagline: 'Community poker, demo games and club tools, free in Play Money.', logo: '', website: 'https://openplayers.live',
 }
 
 const isHttps = (u: string) => { try { return new URL(u).protocol === 'https:' } catch { return false } }
