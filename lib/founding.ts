@@ -38,4 +38,10 @@ export const FOUNDING: Listing[] = [
     description: 'A fact-check tool for public articles, posts and websites, powered by the JEV evidence engine. It reads the page, extracts the factual claims, searches outside sources and compares them. Every result explains why, and when there is not enough evidence it says so. Three free checks a day, no account needed, in English and Romanian.',
     category: 'tools', offer: 'use', price: 'Free: 3 checks a day', website: 'https://fake-real.live',
   },
+  {
+    ...base, id: 'founding-phoneexplorer', slug: 'phoneexplorer', name: 'PhoneExplorer',
+    tagline: 'Your phone, on your Mac. Live, and testable by AI agents.',
+    description: 'A 60 fps mirror of your phone on your Mac that you can click, scroll and type into, with first frame in under a second. Desktop mode turns the phone into a 1920×1080 computer with windows, hover and right-click menus. MCP tools let Claude, Codex or any MCP agent read the screen as named elements, tap by text, run whole test flows and save screenshots as evidence when a step fails. Free and open source under MIT.',
+    category: 'tools', offer: 'use', price: 'Free, open source', website: 'https://phoneexplorerapp.vercel.app',
+  },
 ]

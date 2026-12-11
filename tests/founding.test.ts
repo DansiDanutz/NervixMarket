@@ -7,7 +7,7 @@ const TAGLINE_MAX = 90
 
 describe('founding projects', () => {
   it('lists exactly the DansLab projects shown on the home page', () => {
-    expect(FOUNDING.map((f) => f.slug)).toEqual(['nervixpay', 'zmarty', 'nervix-world', 'openplayers', 'fake-real'])
+    expect(FOUNDING.map((f) => f.slug)).toEqual(['nervixpay', 'zmarty', 'nervix-world', 'openplayers', 'fake-real', 'phoneexplorer'])
   })
 
   it('gives every founding project a valid category, an https site and a short tagline', () => {
