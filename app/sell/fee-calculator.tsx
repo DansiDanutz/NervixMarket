@@ -23,9 +23,9 @@ export function FeeCalculator({ initial }: { initial: number }) {
         {r ? (
           <dl>
             <div><dt>Buyer pays</dt><dd>{formatUsd(r.price)}</dd></div>
-            <div><dt>NervixPay fee (0.2%{r.capped ? `, capped at $${FEE_CAP_USD}` : ''})</dt><dd>{formatUsd(r.fee)}</dd></div>
+            <div className={s.keep}><dt>You receive, in full</dt><dd>{formatUsd(r.payout)}</dd></div>
+            <div><dt>NervixPay fee (0.2%{r.capped ? `, capped at $${FEE_CAP_USD}` : ''}), from your fee credits</dt><dd>{formatUsd(r.fee)}</dd></div>
             <div><dt>Nervix Space fee</dt><dd>$0.00</dd></div>
-            <div className={s.keep}><dt>You receive</dt><dd>{formatUsd(r.payout)}</dd></div>
           </dl>
         ) : <p>Enter a price above $0 to see the fee.</p>}
       </output>

@@ -214,7 +214,7 @@ function Trust({ genesis }: { genesis: GenesisStatus }) {
               : `One-time ${genesis.listing_usd} USD listing fee, 0% cut on your sales forever.`}
           </p>
         </li>
-        <li><span>NervixPay charges the seller</span><b>0.2%</b><p>Capped at $2. Nervix Space takes nothing on top.</p></li>
+        <li><span>NervixPay charges the seller</span><b>0.2%</b><p>Capped at $2, from prepaid fee credits: you receive the whole payment. Nervix Space takes nothing on top.</p></li>
         <li><span>Payments go</span><b>Wallet to wallet</b><p>USDT or USDC, verified on-chain, never custodied.</p></li>
       </ul>
     </section>

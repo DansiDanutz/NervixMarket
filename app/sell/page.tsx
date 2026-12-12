@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Sell with NervixPay · Nervix Space',
   description: 'Take crypto payments and subscriptions for your project, straight to your wallet, from your Nervix Space listing.',
   alternates: { canonical: '/sell' },
-  openGraph: { title: 'Sell with NervixPay', description: 'A Buy or Subscribe button on your listing. USDT or USDC, wallet to wallet. 0.2% capped at $2.', url: '/sell', siteName: 'Nervix Space' },
+  openGraph: { title: 'Sell with NervixPay', description: 'A Buy or Subscribe button on your listing. USDT or USDC, wallet to wallet, and you receive the whole payment. 0.2% capped at $2, from fee credits.', url: '/sell', siteName: 'Nervix Space' },
 }
 
 const EXAMPLE_PRICE = 49
@@ -24,13 +24,13 @@ export default function Sell() {
         <h1>Get paid from your listing</h1>
         <p className={s.sub}>
           Add a Buy or Subscribe button to your Nervix Space page. Buyers pay in USDT or USDC from their own wallet straight
-          to yours. NervixPay verifies every payment on-chain and never holds the money. Nervix Space takes nothing.
+          to yours, and you receive the whole payment. NervixPay verifies every payment on-chain and never holds the money. Nervix Space takes nothing.
         </p>
       </header>
 
       <div className={s.grid}>
         <ol className={s.steps} aria-label="Three steps">
-          <li><b>Open NervixPay</b><span>Create a merchant account at nervixpay.live and add the wallet you want to be paid in.</span></li>
+          <li><b>Open NervixPay</b><span>Create a merchant account at nervixpay.live, add the wallet you want to be paid in, and top up fee credits when you need them.</span></li>
           <li><b>Create a payment link</b><span>Set the price and the tokens (USDT, USDC) and networks you accept. Copy the link: nervixpay.live/l/…</span></li>
           <li><b>Paste it in your listing</b><span>On the listing form, or from your private manage link. Choose “One-time purchase” or “Subscription”.</span></li>
         </ol>
@@ -54,7 +54,7 @@ export default function Sell() {
         </div>
         <div>
           <h2>Fees</h2>
-          <p>NervixPay charges the seller 0.2% per payment, capped at $2. Listing on Nervix Space is free, and Nervix Space takes nothing from your sales.</p>
+          <p>Every payment reaches your wallet in full. NervixPay charges 0.2% per payment, capped at $2, to the prepaid fee credits on your NervixPay account, on any plan: you top them up in NervixPay, and the fee is never deducted from what your buyer pays. Listing on Nervix Space is free, and Nervix Space takes nothing from your sales.</p>
         </div>
       </section>
 

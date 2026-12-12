@@ -149,7 +149,7 @@ function buildGuide(base: string): string {
     '## Key facts',
     `- First 200 projects (Genesis 200) list free forever with a permanent Genesis badge. After 200, standard listings are ${listingUsd()} USD one-time in USDT/USDC via NervixPay.`,
     '- No accounts: every listing receives a private manage URL (`/manage/<id>#<token>`).',
-    '- Sellers can attach a NervixPay checkout link (`https://nervixpay.live/l/<id>`) for one-time or subscription crypto payments (USDT/USDC, wallet to wallet, 0% Nervix Space fee, 0.2% NervixPay fee capped at $2).',
+    '- Sellers can attach a NervixPay checkout link (`https://nervixpay.live/l/<id>`) for one-time or subscription crypto payments (USDT/USDC, wallet to wallet, 0% Nervix Space fee; the seller receives the whole payment and NervixPay charges 0.2%, capped at $2, to their prepaid fee credits).',
     `- Optional Featured boost: ${FEATURE_USD} USD / 30 days in USDT or USDC via NervixPay.`,
     '',
     '## Machine endpoints',

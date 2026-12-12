@@ -16,7 +16,7 @@ export async function GET() {
   const body = [
     '# Nervix Space',
     '',
-    '> The AI Business Network from DansLab. List an AI idea, app demo, or production-ready app for free in 30 seconds. Sell it or take subscriptions wallet-to-wallet with NervixPay (0% Nervix Space fee; 0.2% NervixPay fee capped at $2).',
+    '> The AI Business Network from DansLab. List an AI idea, app demo, or production-ready app for free in 30 seconds. Sell it or take subscriptions wallet-to-wallet with NervixPay (0% Nervix Space fee; sellers receive the whole payment, and the 0.2% NervixPay fee, capped at $2, comes from their prepaid fee credits).',
     '',
     `Live projects currently listed: ${dir.total}`,
     '',
