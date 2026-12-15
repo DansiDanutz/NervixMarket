@@ -18,7 +18,7 @@ const FIRST_DB = F + 1
 
 const signWebhook = (secret: string, body: string) => {
   const t = Math.floor(Date.now() / 1000)
-  return `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`
+  return `t=${t},v2=${createHmac('sha256', secret).update(`${t}.payment.paid.d1.${body}`).digest('hex')}`
 }
 
 const sampleBody = (name: string) => ({
@@ -153,7 +153,7 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
     })
     const rShort = await webhookPost(new Request('https://nervix.space/api/webhooks/nervixpay', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-nervixpay-signature': signWebhook(process.env.NERVIXPAY_WEBHOOK_SECRET!, shortBody) },
+      headers: { 'content-type': 'application/json', 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': signWebhook(process.env.NERVIXPAY_WEBHOOK_SECRET!, shortBody) },
       body: shortBody,
     }))
     expect((await rShort.json()).ignored).toContain('below 19')
@@ -174,7 +174,7 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
     const sig = signWebhook(process.env.NERVIXPAY_WEBHOOK_SECRET!, okBody)
     const rOk = await webhookPost(new Request('https://nervix.space/api/webhooks/nervixpay', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-nervixpay-signature': sig },
+      headers: { 'content-type': 'application/json', 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sig },
       body: okBody,
     }))
     const jOk = await rOk.json()
@@ -186,7 +186,7 @@ describe('Genesis 200 cohort & #201 paid listing gate', () => {
     // Duplicate retry does not send another email
     const rDup = await webhookPost(new Request('https://nervix.space/api/webhooks/nervixpay', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-nervixpay-signature': sig },
+      headers: { 'content-type': 'application/json', 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sig },
       body: okBody,
     }))
     expect((await rDup.json()).duplicate).toBe(true)

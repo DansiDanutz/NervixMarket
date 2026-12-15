@@ -23,9 +23,11 @@ export async function POST(req: Request) {
   const raw = body.text
   const c = config()
   const signature = req.headers.get('x-nervixpay-signature')
+  const event = req.headers.get('x-nervixpay-event')
+  const delivery = req.headers.get('x-nervixpay-delivery')
   const scopedKey = process.env.NERVIX_SPACE_FEATURE_SIGNING_KEY
-  const scoped = !!scopedKey && verifySignature(scopedKey, signature, raw)
-  if (!scoped && !verifySignature(c.secret, signature, raw)) {
+  const scoped = !!scopedKey && verifySignature(event, delivery, scopedKey, signature, raw)
+  if (!scoped && !verifySignature(event, delivery, c.secret, signature, raw)) {
     return NextResponse.json({ error: 'bad signature' }, { status: 401, headers: NO_STORE_HEADERS })
   }
   let parsed: unknown
@@ -34,6 +36,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'bad body' }, { status: 400, headers: NO_STORE_HEADERS })
   }
   const e = parsed as PaidEvent
+  if (e.event !== event) return NextResponse.json({ error: 'event mismatch' }, { status: 400, headers: NO_STORE_HEADERS })
 
   if (scoped && (!c.linkId || e.paymentLinkId !== c.linkId || e.event !== 'payment.paid' || (parsed as { test?: boolean }).test === true)) {
     return NextResponse.json({ error: 'outside featured signing scope' }, { status: 403, headers: NO_STORE_HEADERS })

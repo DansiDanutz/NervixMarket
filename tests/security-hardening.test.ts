@@ -31,7 +31,7 @@ const good = {
 
 const SECRET = 'c'.repeat(64)
 const sign = (body: string, t = Math.floor(Date.now() / 1000), secret = SECRET) =>
-  `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`
+  `t=${t},v2=${createHmac('sha256', secret).update(`${t}.payment.paid.d1.${body}`).digest('hex')}`
 const paid = (over: Partial<PaidEvent> = {}): PaidEvent => ({
   event: 'payment.paid',
   orderId: 'ord-hardening-1',
@@ -188,7 +188,7 @@ describe('API hardening: body limits, partial PATCH, Featured preservation, reco
     const ev = paid({ customerReference: created.id })
     const raw = JSON.stringify(ev)
     expect(
-      (await hookPOST(new Request('http://x/api/webhooks/nervixpay', { method: 'POST', body: raw, headers: { 'x-nervixpay-signature': sign(raw) } }))).status,
+      (await hookPOST(new Request('http://x/api/webhooks/nervixpay', { method: 'POST', body: raw, headers: { 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sign(raw) } }))).status,
     ).toBe(200)
 
     // Partial PATCH updating only pay_mode without resending pay_link keeps pay_link + updates pay_mode + returns featured: true
@@ -367,7 +367,7 @@ describe('API hardening: body limits, partial PATCH, Featured preservation, reco
       new Request('http://x/api/webhooks/nervixpay', {
         method: 'POST',
         body: raw,
-        headers: { 'x-nervixpay-signature': sign(raw) },
+        headers: { 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sign(raw) },
       }),
     )
     expect(res.status).toBe(200)

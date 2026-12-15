@@ -10,7 +10,7 @@ import { hashToken, newToken } from '@/lib/owner'
 
 const signWebhook = (secret: string, body: string) => {
   const t = Math.floor(Date.now() / 1000)
-  return `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`
+  return `t=${t},v2=${createHmac('sha256', secret).update(`${t}.payment.paid.d1.${body}`).digest('hex')}`
 }
 import { FileStore, setStore } from '@/lib/store'
 import { isSameSiteHost, matchVerificationHtml, verifySiteOwnership } from '@/lib/verify'
@@ -259,14 +259,14 @@ describe('Maker Growth & Proof Loop', () => {
     const scopedKey = process.env.NERVIX_SPACE_FEATURE_SIGNING_KEY!
     const other = JSON.stringify({ ...JSON.parse(payload), paymentLinkId: 'other-link' })
     const denied = await webhookPost(new Request('https://nervix.space/api/webhooks/nervixpay', {
-      method: 'POST', headers: { 'x-nervixpay-signature': signWebhook(scopedKey, other) }, body: other,
+      method: 'POST', headers: { 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': signWebhook(scopedKey, other) }, body: other,
     }))
     expect(denied.status).toBe(403)
     const sig = signWebhook(scopedKey, payload)
 
     const r1 = await webhookPost(new Request('https://nervix.space/api/webhooks/nervixpay', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-nervixpay-signature': sig },
+      headers: { 'content-type': 'application/json', 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sig },
       body: payload,
     }))
     const j1 = await r1.json()
@@ -277,7 +277,7 @@ describe('Maker Growth & Proof Loop', () => {
     // Duplicate retry must NOT send a second email
     const r2 = await webhookPost(new Request('https://nervix.space/api/webhooks/nervixpay', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-nervixpay-signature': sig },
+      headers: { 'content-type': 'application/json', 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sig },
       body: payload,
     }))
     const j2 = await r2.json()
