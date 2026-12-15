@@ -22,7 +22,7 @@ const good = {
 }
 const SECRET = 'a'.repeat(64)
 const sign = (body: string, t = Math.floor(Date.now() / 1000), secret = SECRET) =>
-  `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`
+  `t=${t},v2=${createHmac('sha256', secret).update(`${t}.payment.paid.d1.${body}`).digest('hex')}`
 const paid = (over: Partial<PaidEvent> = {}): PaidEvent => ({
   event: 'payment.paid', orderId: 'ord-1', paymentLinkId: 'link-123', currencyToken: 'USDT', network: 'polygon',
   amountReceived: '10.000123', transactionId: '0xabc', paidAt: new Date().toISOString(), customerReference: null,
@@ -121,12 +121,17 @@ describe('NervixPay Featured', () => {
   })
   it('verifies signatures in constant time and refuses replays', () => {
     const body = '{"x":1}'
-    expect(verifySignature(SECRET, sign(body), body)).toBe(true)
-    expect(verifySignature(SECRET, sign(body), '{"x":2}')).toBe(false)
-    expect(verifySignature(SECRET, sign(body, Math.floor(Date.now() / 1000) - 600), body)).toBe(false)
-    expect(verifySignature(SECRET, sign(body, undefined, 'b'.repeat(64)), body)).toBe(false)
-    expect(verifySignature(SECRET, `t=1,v1=zz`, body)).toBe(false)
-    expect(verifySignature('', sign(body), body)).toBe(false)
+    expect(verifySignature('payment.paid', 'd1', SECRET, sign(body), body)).toBe(true)
+    expect(verifySignature('payment.paid', 'd2', SECRET, sign(body), body)).toBe(false)
+    expect(verifySignature('other', 'd1', SECRET, sign(body), body)).toBe(false)
+    const t = Math.floor(Date.now() / 1000)
+    const legacy = createHmac('sha256', SECRET).update(`${t}.${body}`).digest('hex')
+    expect(verifySignature('payment.paid', 'd1', SECRET, `t=${t},v1=${legacy}`, body)).toBe(false)
+    expect(verifySignature('payment.paid', 'd1', SECRET, sign(body), '{"x":2}')).toBe(false)
+    expect(verifySignature('payment.paid', 'd1', SECRET, sign(body, Math.floor(Date.now() / 1000) - 600), body)).toBe(false)
+    expect(verifySignature('payment.paid', 'd1', SECRET, sign(body, undefined, 'b'.repeat(64)), body)).toBe(false)
+    expect(verifySignature('payment.paid', 'd1', SECRET, `t=1,v1=zz`, body)).toBe(false)
+    expect(verifySignature('payment.paid', 'd1', '', sign(body), body)).toBe(false)
   })
   it('only counts 10 USD in USDT/USDC on the Featured link', () => {
     const c = { base: '', linkId: 'link-123', secret: SECRET, featureDays: 30 }
@@ -251,7 +256,7 @@ describe('Featured payments', () => {
   })
   const deliver = (e: PaidEvent, sig?: string) => {
     const body = JSON.stringify(e)
-    return hook(new Request('http://x/api/webhooks/nervixpay', { method: 'POST', body, headers: { 'x-nervixpay-signature': sig ?? sign(body) } }))
+    return hook(new Request('http://x/api/webhooks/nervixpay', { method: 'POST', body, headers: { 'x-nervixpay-event': 'payment.paid', 'x-nervixpay-delivery': 'd1', 'x-nervixpay-signature': sig ?? sign(body) } }))
   }
 
   it('a verified payment features the listing, first in the directory; a retry changes nothing', async () => {

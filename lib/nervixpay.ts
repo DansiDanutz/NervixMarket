@@ -52,16 +52,16 @@ export function listingCheckoutUrl(listingId: string, email?: string, c: NervixP
   return u.toString()
 }
 
-/** `X-NervixPay-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>` (several v1 allowed
- *  while a secret rotates). Checked on the raw bytes, in constant time, within 5 minutes. */
-export function verifySignature(secret: string, header: string | null, rawBody: string, nowS = Math.floor(Date.now() / 1000)): boolean {
-  if (!secret || !header) return false
-  const parts = header.split(',').map((p) => p.trim().split('=') as [string, string])
-  const t = Number(parts.find(([k]) => k === 't')?.[1])
-  const sigs = parts.filter(([k, v]) => k === 'v1' && /^[0-9a-f]{64}$/i.test(v ?? '')).map(([, v]) => v.toLowerCase())
-  if (!Number.isFinite(t) || !sigs.length || Math.abs(nowS - t) > REPLAY_WINDOW_S) return false
-  const want = Buffer.from(createHmac('sha256', secret).update(`${t}.${rawBody}`).digest('hex'))
-  return sigs.some((s) => { const got = Buffer.from(s); return got.length === want.length && timingSafeEqual(got, want) })
+// Authenticate routing metadata before using either the shared or featured signing key.
+export function verifySignature(event: string | null, delivery: string | null, secret: string, header: string | null, rawBody: string, nowS = Math.floor(Date.now() / 1000)): boolean {
+  if (!secret || !header || header.length > 4096 || event !== 'payment.paid' || !delivery || !/^[a-zA-Z0-9_-]{1,128}$/.test(delivery)) return false
+  const parts = header.split(',').map(part => part.trim())
+  const timestamps = parts.filter(part => part.startsWith('t='))
+  if (timestamps.length !== 1 || !/^t=[0-9]+$/.test(timestamps[0])) return false
+  const t = Number(timestamps[0].slice(2))
+  if (!Number.isSafeInteger(t) || Math.abs(nowS - t) > REPLAY_WINDOW_S) return false
+  const expected = createHmac('sha256', secret).update(`${t}.${event}.${delivery}.${rawBody}`).digest()
+  return parts.some(part => /^v2=[a-fA-F0-9]{64}$/.test(part) && timingSafeEqual(Buffer.from(part.slice(3), 'hex'), expected))
 }
 
 export interface PaidEvent {
